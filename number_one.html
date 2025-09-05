@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Олімпійський квест</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    input { padding: 5px; margin: 5px; }
+    button { padding: 7px 15px; }
+    .hint { margin-top: 20px; font-weight: bold; color: green; }
+    .error { margin-top: 20px; color: red; }
+    .label { font-size: 17px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Олімпійський квест</h2>
+  <p><span class="label">Запитання:</span> У якій країні зародилися Олімпійські ігри?</p>
+  <input type="text" id="answer" placeholder="Введи відповідь"><br>
+  <button onclick="checkAnswer()">Надіслати</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkAnswer() {
+      let answer = document.getElementById("answer").value.trim().toLowerCase();
+      let result = document.getElementById("result");
+
+      if (answer === "греція") {
+        result.innerHTML = "✅ Правильно! Твоя підказка: йди до спортзалу.";
+        result.className = "hint";
+      } else {
+        result.innerHTML = "❌ Спробуй ще раз!";
+        result.className = "error";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
